@@ -6,14 +6,7 @@ dotenv.config();
 
 const app = express();
 const PORT = Number(process.env.PORT || 5001);
-
-const API_URL = import.meta.env.VITE_API_URL;
-// app.use(cors({ origin: process.env.FRONTEND_URL ? process.env.FRONTEND_URL.split(',').map(v => v.trim()) : true }));
-import cors from "cors";
-
-app.use(cors({
-  origin: process.env.FRONTEND_URL
-}));
+app.use(cors({ origin: process.env.FRONTEND_URL ? process.env.FRONTEND_URL.split(',').map(v => v.trim()) : true }));
 app.use(express.json());
 
 app.get('/', (_req, res) => res.json({ success: true, message: 'Student Management API is running' }));
